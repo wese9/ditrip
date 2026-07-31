@@ -1,12 +1,4 @@
-export type ObstacleType =
-  | "log"
-  | "rock"
-  | "boxes"
-  | "cow"
-  | "bear"
-  | "dacia"
-  | "ramp"
-  | "barrel";
+export type ObstacleType = "log" | "rock" | "boxes" | "cow" | "bear" | "dacia" | "ramp" | "barrel";
 
 export interface Obstacle {
   type: ObstacleType;
@@ -60,8 +52,16 @@ export const LEVELS: Level[] = [
     amp: 2.4,
     freq: 1,
     rough: 0.25,
-    chasms: [{ x: 150, width: 5 }],
-    obstacles: [ob("log", 55, 0.9, 1.1), ob("rock", 95, 1.2, 1.4), ob("ramp", 130, 2.2, 4), ob("boxes", 200, 1.4, 1.6)],
+    chasms: [{ x: 150, width: 3 }],
+    obstacles: [
+      ob("log", 30, 0.9, 1.1),
+      ob("log", 55, 0.9, 1.1),
+      ob("rock", 95, 1.2, 1.4),
+      ob("barrel", 115, 1.0, 1.2),
+      ob("ramp", 149, 2.2, 4),
+      ob("boxes", 175, 1.4, 1.6),
+      ob("rock", 215, 1.2, 1.4),
+    ],
     par: 60,
   },
   {
@@ -73,7 +73,10 @@ export const LEVELS: Level[] = [
     amp: 3,
     freq: 1.1,
     rough: 0.35,
-    chasms: [{ x: 120, width: 6 }, { x: 215, width: 6 }],
+    chasms: [
+      { x: 120, width: 6 },
+      { x: 215, width: 6 },
+    ],
     obstacles: [ob("cow", 60, 1.5, 1.6), ob("log", 100, 1, 1.2), ob("ramp", 175, 2.6, 4.5), ob("rock", 240, 1.4, 1.5)],
     par: 70,
   },
@@ -86,7 +89,10 @@ export const LEVELS: Level[] = [
     amp: 3.4,
     freq: 1.15,
     rough: 0.45,
-    chasms: [{ x: 110, width: 7 }, { x: 200, width: 7.5 }],
+    chasms: [
+      { x: 110, width: 7 },
+      { x: 200, width: 7.5 },
+    ],
     obstacles: [
       ob("boxes", 70, 1.8, 1.5),
       ob("boxes", 74, 2.4, 1.4),
@@ -105,7 +111,11 @@ export const LEVELS: Level[] = [
     amp: 4,
     freq: 1.2,
     rough: 0.5,
-    chasms: [{ x: 95, width: 8 }, { x: 190, width: 8 }, { x: 275, width: 7 }],
+    chasms: [
+      { x: 95, width: 8 },
+      { x: 190, width: 8 },
+      { x: 275, width: 7 },
+    ],
     obstacles: [
       ob("dacia", 60, 1.9, 2.6),
       ob("log", 130, 1.1, 1.2),
@@ -123,7 +133,11 @@ export const LEVELS: Level[] = [
     amp: 4.6,
     freq: 1.25,
     rough: 0.6,
-    chasms: [{ x: 90, width: 9 }, { x: 180, width: 9 }, { x: 270, width: 9.5 }],
+    chasms: [
+      { x: 90, width: 9 },
+      { x: 180, width: 9 },
+      { x: 270, width: 9.5 },
+    ],
     obstacles: [
       ob("bear", 55, 1.4, 2),
       ob("boxes", 140, 2.2, 1.5),
@@ -142,7 +156,12 @@ export const LEVELS: Level[] = [
     amp: 5.2,
     freq: 1.3,
     rough: 0.7,
-    chasms: [{ x: 80, width: 10 }, { x: 165, width: 10 }, { x: 250, width: 10 }, { x: 340, width: 9 }],
+    chasms: [
+      { x: 80, width: 10 },
+      { x: 165, width: 10 },
+      { x: 250, width: 10 },
+      { x: 340, width: 9 },
+    ],
     obstacles: [
       ob("barrel", 50, 1.4, 1.1, 3),
       ob("dacia", 130, 2, 2.6),
@@ -161,7 +180,12 @@ export const LEVELS: Level[] = [
     amp: 5.8,
     freq: 1.35,
     rough: 0.8,
-    chasms: [{ x: 75, width: 11 }, { x: 160, width: 11 }, { x: 250, width: 11 }, { x: 355, width: 10 }],
+    chasms: [
+      { x: 75, width: 11 },
+      { x: 160, width: 11 },
+      { x: 250, width: 11 },
+      { x: 355, width: 10 },
+    ],
     obstacles: [
       ob("cow", 45, 1.6, 1.7, 2.5),
       ob("log", 120, 1.2, 1.2),

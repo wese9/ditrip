@@ -55,10 +55,7 @@ function ridgeShape(width: number, height: number, seed: number, steps = 40) {
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     const x = -width / 2 + t * width;
-    const n =
-      Math.sin(t * 9 + seed) * 0.35 +
-      Math.sin(t * 21 + seed * 2) * 0.18 +
-      Math.sin(t * 4 + seed * 3) * 0.5;
+    const n = Math.sin(t * 9 + seed) * 0.35 + Math.sin(t * 21 + seed * 2) * 0.18 + Math.sin(t * 4 + seed * 3) * 0.5;
     s.lineTo(x, height * (0.45 + n * 0.45));
   }
   s.lineTo(width / 2, -height);
@@ -175,10 +172,7 @@ function buildObstacleMesh(o: Obstacle) {
       shape.lineTo(o.w, 0);
       shape.lineTo(o.w, o.h);
       shape.closePath();
-      const m = new THREE.Mesh(
-        new THREE.ExtrudeGeometry(shape, { depth: 2, bevelEnabled: false }),
-        mat(PALETTE.wood),
-      );
+      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 2, bevelEnabled: false }), mat(PALETTE.wood));
       m.position.z = -1;
       g.add(m);
       break;
@@ -256,10 +250,7 @@ function buildTerrainMesh(level: Level) {
   shape.closePath();
   const geo = new THREE.ExtrudeGeometry(shape, { depth: 3, bevelEnabled: false });
   geo.translate(0, 0, -1.5);
-  const mesh = new THREE.Mesh(
-    geo,
-    new THREE.MeshLambertMaterial({ color: PALETTE.ground, flatShading: true }),
-  );
+  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: PALETTE.ground, flatShading: true }));
 
   // grass ribbon along the surface
   const ribbon = new THREE.BufferGeometry();
@@ -277,10 +268,7 @@ function buildTerrainMesh(level: Level) {
   }
   ribbon.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
   ribbon.computeVertexNormals();
-  const grass = new THREE.Mesh(
-    ribbon,
-    new THREE.MeshBasicMaterial({ color: PALETTE.grass, side: THREE.DoubleSide }),
-  );
+  const grass = new THREE.Mesh(ribbon, new THREE.MeshBasicMaterial({ color: PALETTE.grass, side: THREE.DoubleSide }));
 
   const group = new THREE.Group();
   group.add(mesh, grass);
@@ -495,8 +483,7 @@ export default function TrialGame() {
     const step = (dt: number) => {
       const st = stateRef.current.status;
       const playing = st === "playing";
-      const throttle =
-        (keys["w"] || keys["arrowup"] ? 1 : 0) - (keys["s"] || keys["arrowdown"] ? 1 : 0);
+      const throttle = (keys["w"] || keys["arrowup"] ? 1 : 0) - (keys["s"] || keys["arrowdown"] ? 1 : 0);
       const lean = (keys["a"] || keys["arrowleft"] ? 1 : 0) - (keys["d"] || keys["arrowright"] ? 1 : 0);
 
       if (playing) P.t += dt;
@@ -539,7 +526,7 @@ export default function TrialGame() {
         const vt = vwx * tx + vwy * ty;
         let ft = 0;
         if (playing && i === 0 && throttle !== 0) {
-          ft = throttle > 0 ? 30 * throttle : 26 * throttle;
+          ft = throttle > 0 ? 50 * throttle : 26 * throttle;
         }
         ft -= vt * 0.6; // rolling resistance / grip
         const maxF = 2.6 * fn;
@@ -558,7 +545,7 @@ export default function TrialGame() {
       P.av += (torque / INERTIA) * dt;
       P.av *= grounded ? 1 - 3.2 * dt : 1 - 0.7 * dt;
       P.vx *= 1 - 0.12 * dt;
-      P.vx = Math.max(-14, Math.min(24, P.vx));
+      P.vx = Math.max(-14, Math.min(36, P.vx));
       P.vy = Math.max(-40, Math.min(30, P.vy));
       P.av = Math.max(-9, Math.min(9, P.av));
       P.x += P.vx * dt;
@@ -639,14 +626,13 @@ export default function TrialGame() {
           if (c.userData.baseX === undefined) c.userData.baseX = c.position.x;
           const base = c.userData.baseX as number;
           const target = base + camX * (1 - moveFactor);
-          const rel = (((target - camX + span / 2) % span) + span) % span - span / 2;
+          const rel = ((((target - camX + span / 2) % span) + span) % span) - span / 2;
           c.position.x = camX + rel;
         });
         layer.position.y = camera.position.y * (1 - moveFactor * 0.6);
       };
       wrap(farLayer, 0.08);
       wrap(midLayer, 0.4);
-
 
       hudAcc += frame;
       if (hudAcc > 0.1) {
@@ -698,9 +684,7 @@ export default function TrialGame() {
           <div className="sketch-border font-label bg-parchment/95 px-3 py-1 text-[11px]">
             {hud.dist.toFixed(0)} m rămași
           </div>
-          <div className="sketch-border font-label bg-parchment/95 px-3 py-1 text-[11px]">
-            ⏱ {hud.time.toFixed(1)}s
-          </div>
+          <div className="sketch-border font-label bg-parchment/95 px-3 py-1 text-[11px]">⏱ {hud.time.toFixed(1)}s</div>
           <div className="sketch-border font-label bg-parchment/95 px-3 py-1 text-[11px]">
             {hud.speed.toFixed(0)} km/h
           </div>
@@ -728,10 +712,7 @@ export default function TrialGame() {
             >
               RESTART (R)
             </button>
-            <button
-              onClick={() => setStatus("menu")}
-              className="font-label border-2 border-charcoal px-4 py-2 text-xs"
-            >
+            <button onClick={() => setStatus("menu")} className="font-label border-2 border-charcoal px-4 py-2 text-xs">
               NIVELE
             </button>
           </div>
@@ -753,16 +734,10 @@ export default function TrialGame() {
                 NIVELUL {levelIdx + 2}
               </button>
             )}
-            <button
-              onClick={() => play(levelIdx)}
-              className="font-label border-2 border-charcoal px-4 py-2 text-xs"
-            >
+            <button onClick={() => play(levelIdx)} className="font-label border-2 border-charcoal px-4 py-2 text-xs">
               ÎNCĂ O DATĂ
             </button>
-            <button
-              onClick={() => setStatus("menu")}
-              className="font-label border-2 border-charcoal px-4 py-2 text-xs"
-            >
+            <button onClick={() => setStatus("menu")} className="font-label border-2 border-charcoal px-4 py-2 text-xs">
               NIVELE
             </button>
           </div>
